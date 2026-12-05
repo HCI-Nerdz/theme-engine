@@ -1,10 +1,26 @@
 {
   "name": "@hci-nerdz/theme-engine",
   "version": "0.1.0",
-  "private": true,
   "description": "Theme documents, palette recipes, and converters to CSS, XAML, dui, and other styling languages.",
   "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HCI-Nerdz/theme-engine.git"
+  },
+  "homepage": "https://hci-nerdz.github.io/theme-engine/",
+  "bugs": {
+    "url": "https://github.com/HCI-Nerdz/theme-engine/issues"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.adoc"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": "./src/index.ts"
   },

@@ -22,6 +22,7 @@
 <summary>Table of Contents</summary>
 
 - [About](#about)
+- [Install](#install)
 - [Demo](#demo)
 - [Theme file](#theme-file)
 - [Presets](#presets)
@@ -37,7 +38,13 @@ A theme is one scheme: light or dark. The file records the paint and, when the t
 
 An app picks a light theme and a dark theme separately. Changing an input color rebuilds the derived colors. Any one of those colors can still be edited on its own.
 
-The package is `@hci-nerdz/theme-engine`. It is not on npm yet. Install from this repository while it stays local.
+## Install
+
+```sh
+npm install @hci-nerdz/theme-engine
+```
+
+The package publishes from this repository as `@hci-nerdz/theme-engine`. The first release is not on npm yet.
 
 ## Demo
 
