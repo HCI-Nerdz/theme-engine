@@ -1,0 +1,319 @@
+/* HCI Nerdz demo theme.
+   Canonical file: HCI-Nerdz.github.io src/styles/demo-theme.css
+   Marketing pages stay on the warm paper tokens in global.css.
+   A live demo uses this theme so it is not the org page.
+   The DEMO band is the boundary around the live surface.
+   Include .demo-band-top (text "Demo") and .demo-band-bottom in the HTML.
+   The org site injects those bars when they are missing.
+   Standalone demo repos vendor this file. Refresh the copy from here.
+   Do not edit a vendor copy in place. */
+
+:root {
+  --demo-bar: #0f7a73;
+  --demo-bar-bg: #ffffff;
+  --demo-ink: #09090b;
+  --demo-muted: #71717a;
+}
+
+html[data-theme='dark'] {
+  --demo-bar: #e8a54b;
+  --demo-bar-bg: #09090b;
+  --demo-ink: #fafafa;
+  --demo-muted: #a1a1aa;
+}
+
+/* Standalone demo sites. The org marketing pages do not use this class. */
+html.demo-theme {
+  --paper: var(--demo-ink);
+  --max: 72rem;
+  --font-body: system-ui, "Segoe UI", sans-serif;
+  --site-header-h: 0px;
+  background: var(--demo-bar-bg);
+  color: var(--demo-ink);
+  overflow-x: clip;
+}
+
+/* The essay stays in the column. The demo breaks out to the screen edges. */
+.demo-band {
+  --demo-pad: max(1rem, calc((100vw - min(100vw - 2rem, var(--max, 68rem))) / 2));
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 0 var(--demo-pad);
+  background: var(--demo-bar-bg);
+  color: var(--paper, var(--demo-ink));
+}
+
+/* Bars are the edges of the band. A flex or grid demo would otherwise
+   place them in the same row as the controls, and an empty bar shrinks
+   to nothing. Full basis puts each bar on its own line; the width plus
+   the negative margin paints that line across the band's padding. */
+.demo-band-top,
+.demo-band-bottom {
+  box-sizing: border-box;
+  flex: 0 0 calc(100% + (var(--demo-pad) * 2));
+  width: calc(100% + (var(--demo-pad) * 2));
+  max-width: none;
+  margin-left: calc(var(--demo-pad) * -1);
+  margin-right: calc(var(--demo-pad) * -1);
+  grid-column: 1 / -1;
+  justify-self: stretch;
+}
+
+/* The label and the top bar are one sticky block. They pin under the site
+   header only while this demo is on screen, then leave with it. */
+.demo-band-top {
+  position: sticky;
+  top: var(--site-header-h, 4.25rem);
+  z-index: 6;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 var(--demo-pad);
+  border-top: 0.35rem solid var(--demo-bar);
+  background: var(--demo-bar-bg);
+  color: var(--demo-bar);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Last child. It is the bottom edge of the band. While that edge is below
+   the screen, it rests on the bottom of the screen and does not cover the
+   controls; when the demo is shorter than the screen, it stays on the edge. */
+.demo-band-bottom {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  height: 0.35rem;
+  margin-top: 0.85rem;
+  margin-bottom: 0;
+  background: var(--demo-bar);
+  pointer-events: none;
+}
+
+/* 50px from the top boundary to the live surface. The DEMO label
+   sits inside that 50px (the top bar is that tall) and is not added
+   again. Below the surface, 50px sits outside the window frame.
+   A .demo-band-live wrapper does not add a second top gap.
+   The first block after the label keeps no extra top margin, or the
+   50px would grow by that margin. */
+.demo-band.demo-band > .demo-band-top + * {
+  margin-top: 0;
+}
+
+.demo-band:not(:has(> .demo-band-live)) > .demo-band-bottom {
+  margin-top: 50px;
+}
+
+.demo-band-live {
+  box-sizing: border-box;
+  padding-top: 0;
+  padding-bottom: 50px;
+}
+
+/* Inside the zone, site tokens resolve to a neutral control palette
+   (bare shadcn: zinc surface, near-black primary, system type).
+   A declaration that sets a literal color is that control's own style
+   and is left alone. The DEMO bars stay the boundary. */
+.demo-band,
+html.demo-theme {
+  --ink: #ffffff;
+  --ink-2: #fafafa;
+  --ink-3: #f4f4f5;
+  --paper: #09090b;
+  --paper-muted: #71717a;
+  --focus: #3f3f46;
+  --honesty: #18181b;
+  --line: #e4e4e7;
+  --bg-spot-1: transparent;
+  --bg-spot-2: transparent;
+  --bg-base-start: #ffffff;
+  --bg-base-mid: #ffffff;
+  --bg-base-end: #ffffff;
+  --header-bg: #ffffff;
+  --font-display: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-body: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-section: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
+  color-scheme: light;
+  accent-color: var(--honesty);
+}
+
+html[data-theme='dark'] .demo-band,
+html.demo-theme[data-theme='dark'] {
+  --ink: #09090b;
+  --ink-2: #18181b;
+  --ink-3: #27272a;
+  --paper: #fafafa;
+  --paper-muted: #a1a1aa;
+  --focus: #d4d4d8;
+  --honesty: #fafafa;
+  --line: #3f3f46;
+  --bg-spot-1: transparent;
+  --bg-spot-2: transparent;
+  --bg-base-start: #09090b;
+  --bg-base-mid: #09090b;
+  --bg-base-end: #09090b;
+  --header-bg: #09090b;
+  color-scheme: dark;
+}
+
+/* Buttons injected into the zone miss the page's scoped rules.
+   A page rule that does match is more specific and keeps its own layout.
+   Product controls that set their own background are more specific too. */
+:where(.demo-band) .actions button,
+:where(.demo-band) .choice {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--paper);
+  font: 500 0.875rem/1.25 var(--font-body);
+  cursor: pointer;
+}
+
+:where(.demo-band) .actions button.primary,
+:where(.demo-band) .choice.is-selected,
+:where(.demo-band) .choice.is-on {
+  background: var(--honesty);
+  color: var(--ink);
+  border-color: transparent;
+}
+
+/* Demo controls sit outside the product window. The frame around that window
+   is the same on every zone. A product paints inside the frame. */
+.demo-band .demo-harness,
+.demo-band .demo-controls {
+  margin: 0.25rem 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font-body);
+}
+
+.demo-band .demo-harness h2,
+.demo-band .demo-controls h2 {
+  margin: 0 0 0.35rem;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.demo-band .demo-harness p,
+.demo-band .demo-controls p {
+  margin: 0 0 0.65rem;
+  color: var(--paper-muted);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.demo-band .demo-harness p:last-child,
+.demo-band .demo-controls p:last-child {
+  margin-bottom: 0;
+}
+
+.demo-band .mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--paper-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-band .mode-toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--focus);
+}
+
+.demo-band .facsimile-bezel {
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--paper) 12%, transparent);
+}
+
+.demo-band .window-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  background: color-mix(in srgb, var(--ink) 82%, var(--paper));
+  border-bottom: 1px solid var(--line);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+
+.demo-band .window-controls {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.demo-band .window-controls i {
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid var(--paper-muted);
+  border-radius: 0.12rem;
+}
+
+.demo-band .window-controls i:last-child {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+/* Text fields the page script inserts miss scoped styles and stay browser controls.
+   A rule that names the field, including a product search box, is more specific. */
+:where(.demo-band) :where(
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not([type='hidden']):not([type='button']):not([type='submit']):not([type='reset']),
+  select,
+  textarea
+) {
+  box-sizing: border-box;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 400 0.875rem/1.25 var(--font-body);
+}
+
+:where(.demo-band) :where(
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']):not([type='color']):not([type='hidden']):not([type='button']):not([type='submit']):not([type='reset']),
+  select,
+  textarea
+):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* A desk's own background is more specific than .demo-band. These pairs win so the band stays visible. */
+html .desk.demo-band,
+html .peel-lab.demo-band,
+html .stage.demo-band,
+html[data-theme='dark'] .desk.demo-band,
+html[data-theme='dark'] .peel-lab.demo-band,
+html[data-theme='dark'] .stage.demo-band {
+  padding: 0 var(--demo-pad);
+  background-color: var(--demo-bar-bg);
+  background-image: none;
+}

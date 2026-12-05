@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" class="demo-theme" data-ui-check-page="marketing">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theme engine</title>
+    <meta
+      name="description"
+      content="Pick the colors a theme starts from. The rest of the palette follows, and any one color can still be changed. Light and dark stay separate."
+    />
+    <link rel="canonical" href="https://hci-nerdz.github.io/theme-engine/" />
+    <link rel="stylesheet" href="./demo-theme.css" />
+    <link rel="stylesheet" href="./page.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://hci-nerdz.github.io/theme-engine/#page",
+            "url": "https://hci-nerdz.github.io/theme-engine/",
+            "name": "Theme engine",
+            "description": "Pick the colors a theme starts from. The rest of the palette follows, and any one color can still be changed.",
+            "isPartOf": { "@id": "https://hci-nerdz.github.io/#website" },
+            "breadcrumb": { "@id": "https://hci-nerdz.github.io/theme-engine/#crumbs" },
+            "mainEntity": { "@id": "https://hci-nerdz.github.io/theme-engine/#library" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://hci-nerdz.github.io/#website",
+            "name": "HCI Nerdz",
+            "url": "https://hci-nerdz.github.io/"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://hci-nerdz.github.io/#org",
+            "name": "HCI Nerdz",
+            "url": "https://hci-nerdz.github.io/"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://hci-nerdz.github.io/theme-engine/#crumbs",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "HCI Nerdz", "item": "https://hci-nerdz.github.io/" },
+              { "@type": "ListItem", "position": 2, "name": "Demos", "item": "https://hci-nerdz.github.io/demos/" },
+              { "@type": "ListItem", "position": 3, "name": "Theme engine", "item": "https://hci-nerdz.github.io/theme-engine/" }
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://hci-nerdz.github.io/theme-engine/#library",
+            "name": "Theme engine",
+            "codeRepository": "https://github.com/HCI-Nerdz/theme-engine",
+            "programmingLanguage": "TypeScript",
+            "license": "https://opensource.org/licenses/MIT",
+            "author": { "@id": "https://hci-nerdz.github.io/#org" },
+            "description": "Theme documents, palette recipes, and converters to CSS, XAML, dui, and other styling languages."
+          }
+        ]
+      }
+    </script>
+    <script>
+      (function () {
+        var key = "theme-engine-theme";
+        function system() {
+          return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        try {
+          var saved = localStorage.getItem(key);
+          document.documentElement.dataset.theme = saved === "light" || saved === "dark" ? saved : system();
+        } catch (e) {
+          document.documentElement.dataset.theme = system();
+        }
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+          try {
+            localStorage.removeItem(key);
+          } catch (e) {}
+          document.documentElement.dataset.theme = system();
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="identity">
+      <nav aria-label="Site">
+        <ol>
+          <li><a href="https://hci-nerdz.github.io/">HCI Nerdz</a></li>
+          <li><a href="https://hci-nerdz.github.io/demos/">Demos</a></li>
+          <li><a href="./" aria-current="page">Theme engine</a></li>
+        </ol>
+      </nav>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">
+        <span class="sr-only">Switch color theme</span>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"
+          />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="currentColor" />
+          <path
+            fill="currentColor"
+            d="M12 2.5a1 1 0 0 1 1 1V5a1 1 0 1 1-2 0V3.5a1 1 0 0 1 1-1zm0 14a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V17.5a1 1 0 0 1 1-1zM4.6 4.6a1 1 0 0 1 1.4 0L7.2 5.8a1 1 0 0 1-1.4 1.4L4.6 6a1 1 0 0 1 0-1.4zm12.6 12.6a1 1 0 0 1 1.4 0l1.2 1.2a1 1 0 0 1-1.4 1.4l-1.2-1.2a1 1 0 0 1 0-1.4zM2.5 12a1 1 0 0 1 1-1H5a1 1 0 1 1 0 2H3.5a1 1 0 0 1-1-1zm14 0a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H17.5a1 1 0 0 1-1-1zM4.6 19.4a1 1 0 0 1 0-1.4l1.2-1.2a1 1 0 1 1 1.4 1.4L6 19.4a1 1 0 0 1-1.4 0zM17.2 6.8a1 1 0 0 1 0-1.4l1.2-1.2a1 1 0 0 1 1.4 1.4L18.6 6.8a1 1 0 0 1-1.4 0z"
+          />
+        </svg>
+      </button>
+    </header>
+    <p class="vcs">
+      <a href="https://github.com/HCI-Nerdz/theme-engine">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+          />
+        </svg>
+        <span>Theme engine</span>
+      </a>
+    </p>
+
+    <main class="column">
+      <h1>Theme engine</h1>
+      <p class="lede">
+        An app’s colors start from a few choices: a ground and an accent, a single tint, or three hues.
+        The rest of the palette is worked out from those, so a button, a warning, and a panel stay in the same family.
+        If one derived color is wrong, that color can be changed on its own. A light theme and a dark theme are picked
+        separately, so a white page can sit next to a charcoal one.
+      </p>
+      <figure class="hero">
+        <img src="./hero.png" width="1000" height="451" alt="A parchment and copper theme window, with ground and accent controls above it." />
+      </figure>
+
+      <section class="demo-band" aria-label="Theme engine demo">
+        <div class="demo-band-top">Demo</div>
+        <div class="demo-band-live">
+          <div class="desk">
+          <form id="theme-form" class="demo-harness" toolname="set_theme" tooldescription="Choose a theme and the colors it starts from">
+            <h2>Demo controls</h2>
+            <p>These controls are for the explainer. The window below is the theme itself.</p>
+            <div class="harness-row">
+              <label>
+                Theme
+                <select id="theme" name="theme"></select>
+              </label>
+              <label>
+                Export as
+                <select id="format" name="format"></select>
+              </label>
+              <button type="button" id="restore" aria-disabled="true">Use the theme colors</button>
+            </div>
+            <div id="inputs" class="harness-inputs"></div>
+            <p id="status" class="status" role="status"></p>
+          </form>
+
+          <div class="facsimile-bezel">
+            <div class="window-caption">
+              <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Preview</span>
+            </div>
+            <div id="stage" class="stage"></div>
+          </div>
+          </div>
+
+          <h2 class="file-label">The theme file, in the format you picked</h2>
+          <pre id="export" class="export" tabindex="0"></pre>
+        </div>
+        <div class="demo-band-bottom"></div>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

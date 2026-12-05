@@ -1,0 +1,11 @@
+= Changelog
+:toclevels: 3
+
+== Unreleased
+
+=== Theme files and a demo
+
+* A theme file is one scheme. Presets cover Leather, Paper, OLED, Day, Dusk, and Pastels, each with the input colors that theme actually uses.
+* Changing an input re-derives the palette. A tint keeps saturation and lightness. An accent leaves the ground alone.
+* Converters write CSS, solid-ui variables, SCSS, XAML, dui `ThemeColors`, Android colors, SwiftUI, and W3C design tokens.
+* The demo shows a theme, its inputs, a preview, and the converted file.
