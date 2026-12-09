@@ -99,6 +99,19 @@ Dusk is not brown. Leather is the brown one.
 
 Component parts (a button face, a field outline, a card) are named in this same format. A kit binds its own names to those parts. solid-ui is the Kobalte kit that reads `--background` and `--primary`. Solid itself has no theme file. dui binds `ThemeColors` to the same parts.
 
+## D / dui / dew Runtime Integration
+
+Add `theme-engine` via DUB (`dub.sdl`) to load theme documents, run palette recipes, detect the OS light/dark scheme, and bind `ThemeEngineController` directly to `DuiApp`:
+
+```d
+import dui;
+import theme_engine;
+
+ThemeEngineController themeCtrl;
+themeCtrl.initDefaults(detectSystemThemeMode(), "day", "dusk");
+themeCtrl.applyTo(app);
+```
+
 <p align="right"><a href="#theme-engine">Back to top</a></p>
 
 ## Built with

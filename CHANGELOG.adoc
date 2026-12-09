@@ -9,3 +9,4 @@
 * Changing an input re-derives the palette. A tint keeps saturation and lightness. An accent leaves the ground alone.
 * Converters write CSS, solid-ui variables, SCSS, XAML, dui `ThemeColors`, Android colors, SwiftUI, and W3C design tokens.
 * The demo shows a theme, its inputs, a preview, and the converted file.
+* Added native D (`d/source/theme_engine/`) library and `dub.sdl` with runtime `dui.theme.ThemeColors` / `DuiApp` integration, `ThemeEngineController` smooth transitions, all 8 presets, recipe engine, JSON5 parser, and OS light/dark detection.

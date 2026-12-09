@@ -1,3 +1,11 @@
 node_modules/
 dist/
 *.tsbuildinfo
+.dub/
+dub.selections.json
+*.lib
+*.a
+*.o
+*.obj
+*.exe
+*.pdb

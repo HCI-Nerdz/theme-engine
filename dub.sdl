@@ -1,0 +1,25 @@
+name "theme-engine"
+description "Theme documents, palette recipes, and DUI/Dew runtime theming for D"
+authors "HCI-Nerdz"
+copyright "Copyright © 2026 HCI-Nerdz"
+license "MIT"
+version "0.1.0"
+
+targetType "library"
+sourcePaths "d/source"
+importPaths "d/source"
+
+dependency "dui" version="~>0.1.8"
+dependency "dew" version="~>0.1.10"
+dependency "tgc" version="~>0.2.1"
+
+libs "advapi32" platform="windows"
+
+configuration "library" {
+	targetType "library"
+}
+
+configuration "unittest" {
+	targetType "library"
+	versions "Tgc_default" "DewHeadless"
+}
