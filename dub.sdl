@@ -9,7 +9,7 @@ targetType "library"
 sourcePaths "d/source"
 importPaths "d/source"
 
-dependency "dui" version="~>0.1.23"
+dependency "dui" version="~>0.2.0"
 dependency "dew" version="~>0.1.23"
 dependency "tgc" version="~>0.2.1"
 
