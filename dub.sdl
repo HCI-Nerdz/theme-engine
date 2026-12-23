@@ -9,8 +9,8 @@ targetType "library"
 sourcePaths "d/source"
 importPaths "d/source"
 
-dependency "dui" version="~>0.2.0"
-dependency "dew" version="~>0.1.23"
+dependency "dui" version="~>0.3.0"
+dependency "dew" version="~>0.1.24"
 dependency "tgc" version="~>0.2.1"
 
 libs "advapi32" platform="windows"
